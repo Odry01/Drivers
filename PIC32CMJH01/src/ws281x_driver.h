@@ -100,14 +100,18 @@ typedef struct
     volatile bool WS281X_TASK_START;
     volatile bool WS281X_TASK_COMPLETED;
     volatile bool DMAC_CH5_TRANSFER_COMPLETED;
-    uint8_t RED_LED;
-    uint8_t GREEN_LED;
-    uint8_t BLUE_LED;
     uint8_t PIXEL[NUMBER_OF_LEDS][3];
     uint8_t DMAC_CH5_BUFFER[2048];
     uint16_t LED_INDEX;
     uint32_t LED_BITS[16];
 } WS281X_DRIVER_DATA;
+
+typedef struct
+{
+    uint8_t RED_LED;
+    uint8_t GREEN_LED;
+    uint8_t BLUE_LED;
+} WS281X_DEVICE_DATA;
 
 // *****************************************************************************
 // *****************************************************************************

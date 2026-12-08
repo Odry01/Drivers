@@ -108,7 +108,6 @@ void FCM360W_DRIVER_Set_Module_Response_Status(bool FCM360W_RESPONSE_STATUS)
     fcm360w_driverData.FCM360W_RESPONSE_STATUS = FCM360W_RESPONSE_STATUS;
 }
 
-
 // *****************************************************************************
 // *****************************************************************************
 // Section: Application Initialization and State Machine Functions

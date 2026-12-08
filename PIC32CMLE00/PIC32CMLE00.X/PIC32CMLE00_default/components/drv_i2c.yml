@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: drv_i2c
-coreVersion: 5.9.0
+coreVersion: 5.9.2
 device: PIC32CM5164LE00100
 library: []
 dependency:

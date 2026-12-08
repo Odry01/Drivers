@@ -1,6 +1,6 @@
 configVersion: 1.0.0
 componentName: drv_usart
-coreVersion: 5.9.0
+coreVersion: 5.9.2
 device: PIC32CM5164JH01100
 library: []
 dependency:
@@ -23,7 +23,7 @@ data:
       - attributes:
           id: drv_usart
           x: '596'
-          y: '388'
+          y: '387'
         type: ElementPosition
       type: ElementPositions
     type: ComponentGraph

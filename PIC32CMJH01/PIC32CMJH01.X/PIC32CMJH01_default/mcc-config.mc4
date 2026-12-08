@@ -1,6 +1,6 @@
 configVersion: 1.0.0
-coreVersion: 5.9.0
-spaHostVersion: 1.3.0
+coreVersion: 5.9.2
+spaHostVersion: 1.3.1
 device: PIC32CM5164JH01100
 deviceLibrary: {}
 groupModules: []
@@ -69,7 +69,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\configuration.h
   hash: 8ad005c6b0677a06f2a0095f8095598ef7a7f2b734e657fb925dc217b46962a4
 - file: ..\src\config\default\definitions.h
-  hash: b70dcdcc1ce25cb62a6d39ad95eeaf4716cc9064e0b9bff4bc8b6637332a8c40
+  hash: c59ed51107028a52d09670a17ca973d4ccda13ca4c90104dcd415f3c2f149a4c
 - file: ..\src\config\default\device.h
   hash: 04b157a2340644f4ee17c29e3bd72ef709c024d6c973aa94c33756458c76bf87
 - file: ..\src\config\default\device_cache.h
@@ -245,7 +245,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\exceptions.c
   hash: 4460457d985f664a3dcd5a719dd869dec9348b072e04671de668948ee99faa56
 - file: ..\src\config\default\initialization.c
-  hash: 8baa9c6246fc19789693e85c3afcfe57bcdde3f887b575481616a690a89ab0a6
+  hash: 43c93376862387e4ab84bd52a19914ea40ad565f26507178db4d3fa494b611ce
 - file: ..\src\config\default\interrupts.c
   hash: 487df37c2f1a2b8c6c39c3ea20b2453090c6be44ca414b9c5c30db574a47901f
 - file: ..\src\config\default\interrupts.h

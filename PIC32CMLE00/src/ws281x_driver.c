@@ -44,17 +44,19 @@
 
 WS281X_DRIVER_DATA ws281x_driverData;
 
+WS281X_DEVICE_DATA ws281x_deviceData;
+
 // *****************************************************************************
 // *****************************************************************************
 // Section: Application Callback Functions
 // *****************************************************************************
 // *****************************************************************************
 
-void WS281X_DRIVER_DMAC_CH5_Callback(DMAC_TRANSFER_EVENT EVENT, uintptr_t CONTEXT)
+void WS281X_DRIVER_DMAC_CH4_Callback(DMAC_TRANSFER_EVENT EVENT, uintptr_t CONTEXT)
 {
     if (EVENT == DMAC_TRANSFER_EVENT_COMPLETE)
     {
-        ws281x_driverData.DMAC_CH5_TRANSFER_COMPLETED = true;
+        ws281x_driverData.DMAC_CH4_TRANSFER_COMPLETED = true;
         ws281x_driverData.LED_INDEX = 0;
     }
 }
@@ -87,9 +89,9 @@ void WS281X_DRIVER_Set_Task_Completed_Status(bool STATUS)
 
 void WS281X_DRIVER_Set_Color(uint8_t RED_LED, uint8_t GREEN_LED, uint8_t BLUE_LED)
 {
-    ws281x_driverData.RED_LED = RED_LED;
-    ws281x_driverData.GREEN_LED = GREEN_LED;
-    ws281x_driverData.BLUE_LED = BLUE_LED;
+    ws281x_deviceData.RED_LED = RED_LED;
+    ws281x_deviceData.GREEN_LED = GREEN_LED;
+    ws281x_deviceData.BLUE_LED = BLUE_LED;
 }
 
 void WS281X_DRIVER_Set_Data_Bits(void)
@@ -116,9 +118,9 @@ void WS281X_DRIVER_Set_Strip_Color(void)
 {
     for (uint8_t i = 0; i < NUMBER_OF_LEDS; i++)
     {
-        ws281x_driverData.PIXEL[i][0] = ws281x_driverData.RED_LED;
-        ws281x_driverData.PIXEL[i][1] = ws281x_driverData.GREEN_LED;
-        ws281x_driverData.PIXEL[i][2] = ws281x_driverData.BLUE_LED;
+        ws281x_driverData.PIXEL[i][0] = ws281x_deviceData.RED_LED;
+        ws281x_driverData.PIXEL[i][1] = ws281x_deviceData.GREEN_LED;
+        ws281x_driverData.PIXEL[i][2] = ws281x_deviceData.BLUE_LED;
     }
 }
 
@@ -162,7 +164,7 @@ void WS281X_DRIVER_Set_Strip_Data(void)
 
 void WS281X_DRIVER_Send_Data(void)
 {
-    DMAC_ChannelTransfer(DMAC_CHANNEL_4, ws281x_driverData.DMAC_CH5_BUFFER, (const void *) &SERCOM4_REGS->SPIM.SERCOM_DATA, sizeof (ws281x_driverData.DMAC_CH5_BUFFER));
+    DMAC_ChannelTransfer(DMAC_CHANNEL_4, ws281x_driverData.DMAC_CH5_BUFFER, (const void *) &SERCOM5_REGS->SPIM.SERCOM_DATA, sizeof (ws281x_driverData.DMAC_CH5_BUFFER));
 }
 
 void WS281X_DRIVER_Print_Data(SYS_CONSOLE_HANDLE CONSOLE_HANDLE)
@@ -173,9 +175,9 @@ void WS281X_DRIVER_Print_Data(SYS_CONSOLE_HANDLE CONSOLE_HANDLE)
              "Red LED value: %d\r\n"
              "Green LED value: %d\r\n"
              "Blue LED value: %d\r\n",
-             ws281x_driverData.RED_LED,
-             ws281x_driverData.GREEN_LED,
-             ws281x_driverData.BLUE_LED
+             ws281x_deviceData.RED_LED,
+             ws281x_deviceData.GREEN_LED,
+             ws281x_deviceData.BLUE_LED
              );
 }
 
@@ -188,7 +190,7 @@ void WS281X_DRIVER_Print_Data(SYS_CONSOLE_HANDLE CONSOLE_HANDLE)
 void WS281X_DRIVER_Initialize(void)
 {
     ws281x_driverData.state = WS281X_DRIVER_STATE_INIT;
-    DMAC_ChannelCallbackRegister(DMAC_CHANNEL_4, WS281X_DRIVER_DMAC_CH5_Callback, 0);
+    DMAC_ChannelCallbackRegister(DMAC_CHANNEL_4, WS281X_DRIVER_DMAC_CH4_Callback, 0);
 }
 
 void WS281X_DRIVER_Tasks(void)
@@ -197,9 +199,9 @@ void WS281X_DRIVER_Tasks(void)
     {
         case WS281X_DRIVER_STATE_INIT:
         {
-            ws281x_driverData.RED_LED = 128;
-            ws281x_driverData.GREEN_LED = 128;
-            ws281x_driverData.BLUE_LED = 128;
+            ws281x_deviceData.RED_LED = 128;
+            ws281x_deviceData.GREEN_LED = 128;
+            ws281x_deviceData.BLUE_LED = 128;
             WS281X_DRIVER_Set_Data_Bits();
             ws281x_driverData.state = WS281X_DRIVER_STATE_IDLE;
             break;
@@ -237,7 +239,7 @@ void WS281X_DRIVER_Tasks(void)
 
         case WS281X_DRIVER_STATE_WAIT_FOR_TRANSFER_LED_STRIP_DATA:
         {
-            if (ws281x_driverData.DMAC_CH5_TRANSFER_COMPLETED == true)
+            if (ws281x_driverData.DMAC_CH4_TRANSFER_COMPLETED == true)
             {
                 WS281X_DRIVER_Set_Task_Completed_Status(true);
                 ws281x_driverData.state = WS281X_DRIVER_STATE_IDLE;
