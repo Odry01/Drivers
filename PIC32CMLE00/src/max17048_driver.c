@@ -1,15 +1,12 @@
 /*******************************************************************************
   MPLAB Harmony Application Source File
 
-  Author:
-    Odry01
+  Company:
+    Microchip Technology Inc.
 
   File Name:
-    max17335_driver.c
+    max17048_driver.c
 
-  Status:
-    In development
- 
   Summary:
     This file contains the source code for the MPLAB Harmony application.
 
@@ -30,7 +27,7 @@
 // *****************************************************************************
 // *****************************************************************************
 
-#include "max17335_driver.h"
+#include "max17048_driver.h"
 
 // *****************************************************************************
 // *****************************************************************************
@@ -42,7 +39,7 @@
 
 // *****************************************************************************
 
-MAX17335_DRIVER_DATA max17335_driverData;
+MAX17048_DRIVER_DATA max17048_driverData;
 
 // *****************************************************************************
 // *****************************************************************************
@@ -50,7 +47,8 @@ MAX17335_DRIVER_DATA max17335_driverData;
 // *****************************************************************************
 // *****************************************************************************
 
-
+/* TODO:  Add any necessary callback functions.
+ */
 
 // *****************************************************************************
 // *****************************************************************************
@@ -58,40 +56,10 @@ MAX17335_DRIVER_DATA max17335_driverData;
 // *****************************************************************************
 // *****************************************************************************
 
-bool MAX17335_DRIVER_Get_Task_Start_Status(void)
-{
-    return (max17335_driverData.MAX17335_TASK_START);
-}
 
-void MAX17335_DRIVER_Set_Task_Start_Status(bool STATUS)
-{
-    max17335_driverData.MAX17335_TASK_START = STATUS;
-}
+/* TODO:  Add any necessary local functions.
+ */
 
-bool MAX17335_DRIVER_Get_Task_Completed_Status(void)
-{
-    return (max17335_driverData.MAX17335_TASK_COMPLETED);
-}
-
-void MAX17335_DRIVER_Set_Task_Completed_Status(bool STATUS)
-{
-    max17335_driverData.MAX17335_TASK_COMPLETED = STATUS;
-}
-
-void MAX17335_DRIVER_Set_I2C_Address(void)
-{
-    max17335_driverData.I2C_ADDRESS[0] = 0x64;
-}
-
-bool MAX17335_DRIVER_Get_Alert_Status(void)
-{
-    return (max17335_driverData.MAX17335_ALERT);
-}
-
-void MAX17335_DRIVER_Set_Alert_Status(bool STATUS)
-{
-    max17335_driverData.MAX17335_ALERT = STATUS;
-}
 
 // *****************************************************************************
 // *****************************************************************************
@@ -99,34 +67,72 @@ void MAX17335_DRIVER_Set_Alert_Status(bool STATUS)
 // *****************************************************************************
 // *****************************************************************************
 
-void MAX17335_DRIVER_Initialize(void)
+/*******************************************************************************
+  Function:
+    void MAX17048_DRIVER_Initialize ( void )
+
+  Remarks:
+    See prototype in max17048_driver.h.
+ */
+
+void MAX17048_DRIVER_Initialize(void)
 {
-    max17335_driverData.state = MAX17335_DRIVER_STATE_INIT;
-    max17335_driverData.I2C_HANDLE = DRV_HANDLE_INVALID;
-    max17335_driverData.I2C_TRANSFER_HANDLE = DRV_I2C_TRANSFER_HANDLE_INVALID;
+    /* Place the App state machine in its initial state. */
+    max17048_driverData.state = MAX17048_DRIVER_STATE_INIT;
+
+
+
+    /* TODO: Initialize your application's state machine and other
+     * parameters.
+     */
 }
 
-void MAX17335_DRIVER_Tasks(void)
+/******************************************************************************
+  Function:
+    void MAX17048_DRIVER_Tasks ( void )
+
+  Remarks:
+    See prototype in max17048_driver.h.
+ */
+
+void MAX17048_DRIVER_Tasks(void)
 {
-    switch (max17335_driverData.state)
+
+    /* Check the application's current state. */
+    switch (max17048_driverData.state)
     {
-        case MAX17335_DRIVER_STATE_INIT:
+            /* Application's initial state. */
+        case MAX17048_DRIVER_STATE_INIT:
         {
-            max17335_driverData.state = MAX17335_DRIVER_STATE_SERVICE_TASKS;
+            bool appInitialized = true;
+
+
+            if (appInitialized)
+            {
+
+                max17048_driverData.state = MAX17048_DRIVER_STATE_SERVICE_TASKS;
+            }
             break;
         }
 
-        case MAX17335_DRIVER_STATE_SERVICE_TASKS:
+        case MAX17048_DRIVER_STATE_SERVICE_TASKS:
         {
+
             break;
         }
 
+            /* TODO: implement your application state machine.*/
+
+
+            /* The default state should never be executed. */
         default:
         {
+            /* TODO: Handle error in application's state machine. */
             break;
         }
     }
 }
+
 
 /*******************************************************************************
  End of File

@@ -431,10 +431,10 @@ void SYS_Initialize ( void* data )
 
     NVMCTRL_Initialize();
 
-
-    ADC_Initialize();
     SUPC_Initialize();
 
+
+    ADC_Initialize();
     RTC_Initialize();
 
     FREQM_Initialize();
@@ -449,9 +449,9 @@ void SYS_Initialize ( void* data )
 
     SERCOM1_USART_Initialize();
 
-    SERCOM0_USART_Initialize();
-
     EVSYS_Initialize();
+
+    SERCOM0_USART_Initialize();
 
 	SYSTICK_TimerInitialize();
     DMAC_Initialize();
@@ -501,7 +501,7 @@ void SYS_Initialize ( void* data )
     FCM360W_DRIVER_Initialize();
     HDC302X_DRIVER_Initialize();
     KG200Z_DRIVER_Initialize();
-    MAX17335_DRIVER_Initialize();
+    MAX17048_DRIVER_Initialize();
     MCP9808_DRIVER_Initialize();
     NTC_DRIVER_Initialize();
     RSTC_DRIVER_Initialize();

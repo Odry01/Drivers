@@ -1,28 +1,25 @@
 /*******************************************************************************
   MPLAB Harmony Application Header File
 
-  Author:
-    Odry01
+  Company:
+    Microchip Technology Inc.
 
   File Name:
-    max17335_driver.h
+    max17048_driver.h
 
-  Status:
-    In development
- 
   Summary:
     This header file provides prototypes and definitions for the application.
 
   Description:
     This header file provides function prototypes and data type definitions for
     the application.  Some of these are required by the system (such as the
-    "MAX17335_DRIVER_Initialize" and "MAX17335_DRIVER_Tasks" prototypes) and some of them are only used
-    internally by the application (such as the "MAX17335_DRIVER_STATES" definition).  Both
+    "MAX17048_DRIVER_Initialize" and "MAX17048_DRIVER_Tasks" prototypes) and some of them are only used
+    internally by the application (such as the "MAX17048_DRIVER_STATES" definition).  Both
     are defined here for convenience.
  *******************************************************************************/
 
-#ifndef _MAX17335_DRIVER_H
-#define _MAX17335_DRIVER_H
+#ifndef _MAX17048_DRIVER_H
+#define _MAX17048_DRIVER_H
 
 // *****************************************************************************
 // *****************************************************************************
@@ -30,12 +27,11 @@
 // *****************************************************************************
 // *****************************************************************************
 
-#include <stdio.h>
-#include <stdbool.h>
 #include <stdint.h>
+#include <stdbool.h>
+#include <stddef.h>
 #include <stdlib.h>
 #include "configuration.h"
-#include "definitions.h"
 
 // DOM-IGNORE-BEGIN
 #ifdef __cplusplus  // Provide C++ Compatibility
@@ -52,12 +48,11 @@ extern "C"
 // *****************************************************************************
 // *****************************************************************************
 
-#define MAX17335_I2C_RX_BUFFER_SIZE     32
-#define MAX17335_I2C_TX_BUFFER_SIZE     32
+
 
 // *****************************************************************************
 
-/** Application states
+/* Application states
 
   Summary:
     Application states enumeration
@@ -69,13 +64,17 @@ extern "C"
 
 typedef enum
 {
-    MAX17335_DRIVER_STATE_INIT = 0,
-    MAX17335_DRIVER_STATE_SERVICE_TASKS,
-} MAX17335_DRIVER_STATES;
+    /* Application's state machine's initial state. */
+    MAX17048_DRIVER_STATE_INIT = 0,
+    MAX17048_DRIVER_STATE_SERVICE_TASKS,
+    /* TODO: Define states used by the application state machine. */
+
+} MAX17048_DRIVER_STATES;
+
 
 // *****************************************************************************
 
-/** Application Data
+/* Application Data
 
   Summary:
     Holds application data
@@ -90,26 +89,19 @@ typedef enum
 typedef struct
 {
     /* The application's current state */
-    MAX17335_DRIVER_STATES state;
+    MAX17048_DRIVER_STATES state;
 
-    /* Driver variables */
-    DRV_HANDLE I2C_HANDLE;
-    DRV_I2C_TRANSFER_HANDLE I2C_TRANSFER_HANDLE;
-    volatile bool MAX17335_TASK_START;
-    volatile bool MAX17335_TASK_COMPLETED;
-    volatile bool MAX17335_ALERT;
-    uint8_t I2C_ADDRESS[2];
-    uint8_t I2C_DATA_RECEIVE[MAX17335_I2C_RX_BUFFER_SIZE];
-    uint8_t I2C_DATA_TRANSMIT[MAX17335_I2C_TX_BUFFER_SIZE];
-} MAX17335_DRIVER_DATA;
+    /* TODO: Define any additional data used by the application. */
+
+} MAX17048_DRIVER_DATA;
 
 // *****************************************************************************
 // *****************************************************************************
 // Section: Application Callback Routines
 // *****************************************************************************
 // *****************************************************************************
-
-
+/* These routines are called by drivers when certain events occur.
+ */
 
 // *****************************************************************************
 // *****************************************************************************
@@ -117,25 +109,71 @@ typedef struct
 // *****************************************************************************
 // *****************************************************************************
 
-void MAX17335_DRIVER_Initialize(void);
+/*******************************************************************************
+  Function:
+    void MAX17048_DRIVER_Initialize ( void )
 
-void MAX17335_DRIVER_Tasks(void);
+  Summary:
+     MPLAB Harmony application initialization routine.
 
-bool MAX17335_DRIVER_Get_Task_Start_Status(void);
+  Description:
+    This function initializes the Harmony application.  It places the
+    application in its initial state and prepares it to run so that its
+    MAX17048_DRIVER_Tasks function can be called.
 
-void MAX17335_DRIVER_Set_Task_Start_Status(bool STATUS);
+  Precondition:
+    All other system initialization routines should be called before calling
+    this routine (in "SYS_Initialize").
 
-bool MAX17335_DRIVER_Get_Task_Completed_Status(void);
+  Parameters:
+    None.
 
-void MAX17335_DRIVER_Set_Task_Completed_Status(bool STATUS);
+  Returns:
+    None.
 
-bool MAX17335_DRIVER_Get_Alert_Status(void);
+  Example:
+    <code>
+    MAX17048_DRIVER_Initialize();
+    </code>
 
-void MAX17335_DRIVER_Set_Alert_Status(bool STATUS);
+  Remarks:
+    This routine must be called from the SYS_Initialize function.
+ */
 
-void MAX17335_DRIVER_Set_I2C_Address(void);
+void MAX17048_DRIVER_Initialize(void);
 
-void MAX17335_DRIVER_Print_Data(SYS_CONSOLE_HANDLE CONSOLE_HANDLE);
+
+/*******************************************************************************
+  Function:
+    void MAX17048_DRIVER_Tasks ( void )
+
+  Summary:
+    MPLAB Harmony Demo application tasks function
+
+  Description:
+    This routine is the Harmony Demo application's tasks function.  It
+    defines the application's state machine and core logic.
+
+  Precondition:
+    The system and application initialization ("SYS_Initialize") should be
+    called before calling this.
+
+  Parameters:
+    None.
+
+  Returns:
+    None.
+
+  Example:
+    <code>
+    MAX17048_DRIVER_Tasks();
+    </code>
+
+  Remarks:
+    This routine must be called from SYS_Tasks() routine.
+ */
+
+void MAX17048_DRIVER_Tasks(void);
 
 //DOM-IGNORE-BEGIN
 #ifdef __cplusplus
@@ -143,8 +181,9 @@ void MAX17335_DRIVER_Print_Data(SYS_CONSOLE_HANDLE CONSOLE_HANDLE);
 #endif
 //DOM-IGNORE-END
 
-#endif /* _MAX17335_DRIVER_H */
+#endif /* _MAX17048_DRIVER_H */
 
 /*******************************************************************************
  End of File
  */
+
