@@ -104,8 +104,8 @@ void SYS_Tasks ( void )
     /* Call Application task KG200Z_DRIVER. */
     KG200Z_DRIVER_Tasks();
 
-    /* Call Application task MAX17048_DRIVER. */
-    MAX17048_DRIVER_Tasks();
+    /* Call Application task MAX17055_DRIVER. */
+    MAX17055_DRIVER_Tasks();
 
     /* Call Application task MCP9808_DRIVER. */
     MCP9808_DRIVER_Tasks();

@@ -171,6 +171,7 @@
         <itemPath>../src/timer_driver.h</itemPath>
         <itemPath>../src/ws281x_driver.h</itemPath>
         <itemPath>../src/stcc4_driver.h</itemPath>
+        <itemPath>../src/max17055_driver.h</itemPath>
       </logicalFolder>
       <logicalFolder name="packs" displayName="packs" projectFiles="true">
         <logicalFolder name="CMSIS" displayName="CMSIS" projectFiles="true">
@@ -281,7 +282,6 @@
         </logicalFolder>
       </logicalFolder>
       <itemPath>../src/app.h</itemPath>
-      <itemPath>../src/max17048_driver.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -476,10 +476,10 @@
         <itemPath>../src/timer_driver.c</itemPath>
         <itemPath>../src/ws281x_driver.c</itemPath>
         <itemPath>../src/stcc4_driver.c</itemPath>
+        <itemPath>../src/max17055_driver.c</itemPath>
       </logicalFolder>
       <itemPath>../src/app.c</itemPath>
       <itemPath>../src/main.c</itemPath>
-      <itemPath>../src/max17048_driver.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <projectmakefile>Makefile</projectmakefile>

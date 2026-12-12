@@ -55,7 +55,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\configuration.h
   hash: 806cc1d80655f9542dbf9764c12d36f1ee43600543de3c32321a2278abd1ce24
 - file: ..\src\config\default\definitions.h
-  hash: 510c2750b9222dd743e011fb91d90187e5255e38ad52d2cb320160a6d47d46f7
+  hash: 8a6dd9ade69a92c3711ea4c2db8d8b2af8cab02958a5cdf5ecd088f1a6f17366
 - file: ..\src\config\default\device.h
   hash: 9ac445b4af41d3a8e54b0c03d8f396280919830119b737e6e99ea753b7492469
 - file: ..\src\config\default\device_cache.h
@@ -93,7 +93,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\exceptions.c
   hash: 4460457d985f664a3dcd5a719dd869dec9348b072e04671de668948ee99faa56
 - file: ..\src\config\default\initialization.c
-  hash: a9c209670aa299ecbaf5817520fd80188923ef3881317ac6e6c901d1e45a9ec1
+  hash: 15470ca64911690294f4d5adca9ff04aa479622a28fe274549a8a2aa33737a9d
 - file: ..\src\config\default\interrupts.c
   hash: ceee72ad50abd26200490373dbf53e524f08bd310580b4d6140a33f79964a0d2
 - file: ..\src\config\default\interrupts.h
@@ -271,7 +271,7 @@ generatedFileHashHistoryMap:
 - file: ..\src\config\default\system\time\sys_time_definitions.h
   hash: b8c332f36f8a6ed230dc25b1f9f7f2970699947567f80cb06534d405b7a0dd9d
 - file: ..\src\config\default\tasks.c
-  hash: a80722a5f55294159596e9d39105392301862d0c0d38aef33cec515b65a15a83
+  hash: 225955f5c24779d95381366ebf2adc1cf3aa306d0152a9ee9eddb98a6bec88a6
 - file: ..\src\config\default\toolchain_specifics.h
   hash: a4f1774c6f1f8c6cd522567536c9e9d75ca63259b868015ac9b0fb0aeeffe1f4
 - file: ..\src\config\default\user.h
@@ -294,10 +294,10 @@ generatedFileHashHistoryMap:
   hash: f531b07669eaffc192b0cdd9abe9b1595a0cb2db7350ba0963ae2b5cb1f19994
 - file: ..\src\main.c
   hash: d3c233d419e6304bfacbafc18cc68c0f5c26e365f23b20ea40ccfac458f664c5
-- file: ..\src\max17048_driver.c
-  hash: a34135cb8fa002ead9eb00ffe66e4a230a835ea0f6666dd316074e95f18f8711
-- file: ..\src\max17048_driver.h
-  hash: 3cc8ffcd8926b82a663561fc709444415570112bca8ec50f2f2ab25ae7a7115a
+- file: ..\src\max17055_driver.c
+  hash: 43e7ce43c8aa58a96d33f5645a5791dc8867d50ee3fe0d2dffd637f7cb84cbaf
+- file: ..\src\max17055_driver.h
+  hash: 7a6097e92d10fabf3fa39e6e84a96873ef70e039f98ddd481f8de279a814a996
 - file: ..\src\mcp9808_driver.c
   hash: a72f2b7be116751d97a4d29e5e14ed0b3d43b4847bd0f034f5136e77e143227b
 - file: ..\src\mcp9808_driver.h

@@ -49,8 +49,8 @@
 #include <stddef.h>
 #include <stdbool.h>
 #include "peripheral/nvmctrl/plib_nvmctrl.h"
-#include "peripheral/supc/plib_supc.h"
 #include "peripheral/adc/plib_adc.h"
+#include "peripheral/supc/plib_supc.h"
 #include "peripheral/rtc/plib_rtc.h"
 #include "peripheral/freqm/plib_freqm.h"
 #include "peripheral/tc/plib_tc2.h"
@@ -66,8 +66,8 @@
 #include "peripheral/sercom/spi_master/plib_sercom3_spi_master.h"
 #include "peripheral/sercom/i2c_master/plib_sercom2_i2c_master.h"
 #include "peripheral/sercom/usart/plib_sercom1_usart.h"
-#include "peripheral/evsys/plib_evsys.h"
 #include "peripheral/sercom/usart/plib_sercom0_usart.h"
+#include "peripheral/evsys/plib_evsys.h"
 #include "peripheral/port/plib_port.h"
 #include "peripheral/clock/plib_clock.h"
 #include "peripheral/nvic/plib_nvic.h"
@@ -91,7 +91,7 @@
 #include "fcm360w_driver.h"
 #include "hdc302x_driver.h"
 #include "kg200z_driver.h"
-#include "max17048_driver.h"
+#include "max17055_driver.h"
 #include "mcp9808_driver.h"
 #include "ntc_driver.h"
 #include "rstc_driver.h"

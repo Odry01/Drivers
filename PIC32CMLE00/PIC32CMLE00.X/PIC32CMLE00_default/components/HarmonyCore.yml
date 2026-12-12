@@ -665,7 +665,7 @@ data:
             id: name
           children:
           - type: Value
-            value: max17048_driver.c
+            value: max17055_driver.c
           type: String
         type: Attributes
       type: File
@@ -969,7 +969,7 @@ data:
             id: name
           children:
           - type: Value
-            value: max17048_driver.h
+            value: max17055_driver.h
           type: String
         type: Attributes
       type: File
@@ -1228,7 +1228,7 @@ data:
       children:
       - children:
         - attributes:
-            value: max17048_driver
+            value: max17055_driver
           type: User
         type: Values
       type: String
